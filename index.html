@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOK GOK 💬</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBB1iFPgkIRU8BfRvMNzygVXTvKyVEFDME",
+  authDomain: "brew-holiday.firebaseapp.com",
+  projectId: "brew-holiday",
+  storageBucket: "brew-holiday.firebasestorage.app",
+  messagingSenderId: "536996764367",
+  appId: "1:536996764367:web:e48748779f607c4f4df5ba",
+  measurementId: "G-Q39NZHM0T8"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    window.db = db;
+    window.ref = ref;
+    window.push = push;
+    window.onValue = onValue;
+  </script>
+</head>
+
+<body>
+  <div class="chat-container">
+    <header>
+      <h1>💬 GOK GOK</h1>
+      <p>Connect. Chat. Express.</p>
+    </header>
+
+    <div class="login-screen" id="loginScreen">
+      <input id="username" type="text" placeholder="আপনার নাম লিখুন..." />
+      <button onclick="enterChat()">চ্যাট শুরু করুন 🚀</button>
+    </div>
+
+    <div class="chat-screen hidden" id="chatScreen">
+      <div class="chat-area" id="chatArea"></div>
+      <div class="message-input">
+        <input id="messageInput" type="text" placeholder="মেসেজ লিখুন..." />
+        <button onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
